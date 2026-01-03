@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Lumière Beauty</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Lumière Beauty</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-hero">
+            <h2>Contact Us</h2>
+            <p>Get in touch to book your appointment or ask questions</p>
+        </section>
+
+        <section class="contact-content">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-details">
+                    <p><strong>Phone:</strong> (555) 123-4567</p>
+                    <p><strong>Email:</strong> info@beautysalon.com</p>
+                    <p><strong>Address:</strong> 123 Beauty Street, City, State 12345</p>
+                    <p><strong>Hours:</strong> Mon-Sat 9AM-7PM, Sun 10AM-5PM</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interest:</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service</option>
+                            <option value="hair">Hair Services</option>
+                            <option value="skincare">Skin Care</option>
+                            <option value="makeup">Makeup</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="booking-section">
+            <div class="booking-form-container">
+                <h3>Book Your Appointment</h3>
+                <p>Fill out the form below to request your appointment. We'll contact you to confirm availability.</p>
+                
+                <div id="booking-validation-message" class="validation-message" style="display: none;"></div>
+                
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <label for="clientName">Full Name:</label>
+                        <input type="text" id="clientName" name="clientName" required aria-describedby="clientName-error">
+                        <span id="clientName-error" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required aria-describedby="phone-error">
+                        <span id="phone-error" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingEmail">Email Address:</label>
+                        <input type="email" id="bookingEmail" name="email" required aria-describedby="bookingEmail-error">
+                        <span id="bookingEmail-error" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Service Type:</label>
+                        <select id="serviceType" name="serviceType" required aria-describedby="serviceType-error">
+                            <option value="">Please select a service</option>
+                            <option value="haircut-styling">Haircut & Styling</option>
+                            <option value="hair-color">Hair Coloring</option>
+                            <option value="facial-treatment">Facial Treatment</option>
+                            <option value="anti-aging">Anti-Aging Treatment</option>
+                            <option value="bridal-makeup">Bridal Makeup</option>
+                            <option value="event-makeup">Event Makeup</option>
+                            <option value="eyebrow-services">Eyebrow Services</option>
+                            <option value="hair-treatment">Hair Treatment</option>
+                            <option value="consultation">Consultation</option>
+                        </select>
+                        <span id="serviceType-error" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointmentDate">Preferred Appointment Date:</label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required aria-describedby="appointmentDate-error">
+                        <span id="appointmentDate-error" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes:</label>
+                        <textarea id="notes" name="notes" rows="4" placeholder="Any special requests, allergies, or preferences..." aria-describedby="notes-error"></textarea>
+                        <span id="notes-error" class="field-error"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="cta-button">Request Appointment</button>
+                        <button type="reset" class="reset-button">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Lumière Beauty. All rights reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "name": "Sarah Johnson",
+        "text": "Amazing service! The staff was professional and friendly. My hair has never looked better!",
+        "comment": "Amazing service! The staff was professional and friendly. My hair has never looked better!",
+        "service": "Hair Styling",
+        "rating": 5,
+        "date": "2024-12-15",
+        "approved": true
+    },
+    {
+        "id": 2,
+        "name": "Emma Wilson",
+        "text": "The facial treatment was incredible. My skin feels so refreshed and glowing. Highly recommend!",
+        "comment": "The facial treatment was incredible. My skin feels so refreshed and glowing. Highly recommend!",
+        "service": "Facial Treatment",
+        "rating": 5,
+        "date": "2024-12-10",
+        "approved": true
+    },
+    {
+        "id": 3,
+        "name": "Maria Garcia",
+        "text": "Perfect makeup for my wedding day. The makeup artist understood exactly what I wanted!",
+        "comment": "Perfect makeup for my wedding day. The makeup artist understood exactly what I wanted!",
+        "service": "Bridal Makeup",
+        "rating": 5,
+        "date": "2024-12-08",
+        "approved": true
+    },
+    {
+        "id": 4,
+        "name": "Jessica Lee",
+        "text": "Great atmosphere and excellent service. The hair coloring turned out exactly as I imagined.",
+        "comment": "Great atmosphere and excellent service. The hair coloring turned out exactly as I imagined.",
+        "service": "Hair Coloring",
+        "rating": 4,
+        "date": "2024-12-05",
+        "approved": true
+    },
+    {
+        "id": 5,
+        "name": "Amanda Chen",
+        "text": "Very relaxing experience. The anti-aging treatment has made a noticeable difference in my skin.",
+        "comment": "Very relaxing experience. The anti-aging treatment has made a noticeable difference in my skin.",
+        "service": "Anti-aging Treatment",
+        "rating": 5,
+        "date": "2024-11-28",
+        "approved": true
+    },
+    {
+        "id": 6,
+        "name": "Lisa Rodriguez",
+        "text": "Outstanding eyebrow shaping! They really listened to what I wanted and delivered perfectly.",
+        "comment": "Outstanding eyebrow shaping! They really listened to what I wanted and delivered perfectly.",
+        "service": "Eyebrow Services",
+        "rating": 4.5,
+        "date": "2024-12-20",
+        "approved": true
+    }
+]
