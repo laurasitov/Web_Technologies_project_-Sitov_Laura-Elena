@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     initializeContactForm();
     initializeBookingForm();
+    initializePricingExpand();
     
     // Initialize gallery carousel if on gallery page
     if (window.location.pathname.includes('gallery.html')) {
@@ -300,7 +301,17 @@ function showSuccessMessage(message) {
     const existingMessages = document.querySelectorAll('.success-message, .form-errors');
     existingMessages.forEach(msg => msg.remove());
     
-    // Create success message
+    // Use dedicated message container if available
+    const messageContainer = document.getElementById('contact-form-message');
+    if (messageContainer) {
+        messageContainer.textContent = message;
+        messageContainer.className = 'validation-message success';
+        messageContainer.style.display = 'block';
+        messageContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
+    
+    // Fallback: Create success message if container not found
     const successDiv = document.createElement('div');
     successDiv.className = 'success-message';
     successDiv.style.cssText = `
@@ -495,32 +506,29 @@ function clearBookingValidationMessages() {
 function showBookingSuccessMessage() {
     const message = 'Thank you for your booking request! We will contact you within 24 hours to confirm your appointment.';
     
-    // Use jQuery to show success message
-    if (typeof $ !== 'undefined') {
-        $('#booking-validation-message')
-            .text(message)
-            .removeClass('error')
-            .addClass('success')
-            .show();
-    } else {
-        // Fallback to vanilla JS
-        const validationMessage = document.getElementById('booking-validation-message');
-        if (validationMessage) {
-            validationMessage.textContent = message;
-            validationMessage.classList.remove('error');
-            validationMessage.classList.add('success');
-            validationMessage.style.display = 'block';
-        }
+    const validationMessage = document.getElementById('booking-validation-message');
+    if (validationMessage) {
+        validationMessage.textContent = message;
+        validationMessage.className = 'validation-message success';
+        validationMessage.style.display = 'block';
+        validationMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+}
+            validationMessage.classList.remove('error');
+// Show booking success message using jQuery
+function showBookingSuccessMessage() {
+    const message = 'Thank you for your booking request! We will contact you within 24 hours to confirm your appointment.';
     
-    // Scroll to success message
-    const messageElement = document.getElementById('booking-validation-message');
-    if (messageElement) {
-        messageElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const validationMessage = document.getElementById('booking-validation-message');
+    if (validationMessage) {
+        validationMessage.textContent = message;
+        validationMessage.className = 'validation-message success';
+        validationMessage.style.display = 'block';
+        validationMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 }
 
-// Smooth scrolling for internal links
+// Smooth scrolling for internal links - centers target section in viewport
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -528,7 +536,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         if (target) {
             target.scrollIntoView({
                 behavior: 'smooth',
-                block: 'start'
+                block: 'center'
             });
         }
     });
@@ -671,6 +679,34 @@ function initializeCarousel() {
         } else if (e.key === 'ArrowRight') {
             nextSlide();
             resetAutoPlay();
+        }
+    });
+}
+
+// Initialize pricing expand/collapse button
+function initializePricingExpand() {
+    const expandBtn = document.getElementById('expandServicesBtn');
+    if (!expandBtn) return; // Exit if button not found
+    
+    let isExpanded = false;
+    
+    expandBtn.addEventListener('click', function() {
+        const hiddenRows = document.querySelectorAll('.hidden-row');
+        
+        if (!isExpanded) {
+            // Show hidden rows
+            hiddenRows.forEach(row => {
+                row.classList.add('visible');
+            });
+            expandBtn.textContent = 'Show Less';
+            isExpanded = true;
+        } else {
+            // Hide hidden rows
+            hiddenRows.forEach(row => {
+                row.classList.remove('visible');
+            });
+            expandBtn.textContent = 'Show More';
+            isExpanded = false;
         }
     });
 }

@@ -6,10 +6,11 @@
     <title>Pricing - Lumière Beauty</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="top">
     <header>
         <nav>
             <div class="logo">
+                <img src="6b4ad4e2-0e95-4721-ba9f-c331fa8c5dc0.jpg" alt="Lumière Beauty Logo" class="logo-img">
                 <h1>Lumière Beauty</h1>
             </div>
             <ul class="nav-links">
@@ -119,14 +120,54 @@
                             <td class="service-duration">50 minutes</td>
                             <td class="service-price">$45</td>
                         </tr>
+                        <tr class="table-row hidden-row">
+                            <td class="service-name">Deluxe Manicure with Polish</td>
+                            <td class="service-duration">45 minutes</td>
+                            <td class="service-price">$45</td>
+                        </tr>
+                        <tr class="table-row hidden-row">
+                            <td class="service-name">Deluxe Pedicure with Scrub & Mask</td>
+                            <td class="service-duration">60 minutes</td>
+                            <td class="service-price">$60</td>
+                        </tr>
+                        <tr class="table-row hidden-row">
+                            <td class="service-name">Event Makeup</td>
+                            <td class="service-duration">60 minutes</td>
+                            <td class="service-price">$80</td>
+                        </tr>
+                        <tr class="table-row hidden-row">
+                            <td class="service-name">Makeup Consultation</td>
+                            <td class="service-duration">30 minutes</td>
+                            <td class="service-price">$40</td>
+                        </tr>
+                        <tr class="table-row hidden-row">
+                            <td class="service-name">Hair Treatment</td>
+                            <td class="service-duration">45 minutes</td>
+                            <td class="service-price">$60</td>
+                        </tr>
+                        <tr class="table-row hidden-row">
+                            <td class="service-name">Deep Cleansing Facial</td>
+                            <td class="service-duration">60 minutes</td>
+                            <td class="service-price">$55</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
+            <button id="expandServicesBtn" class="expand-btn">Show More</button>
         </section>
 
-        <section class="booking-cta">
+        <section class="booking-cta" id="booking-info">
             <h3>Ready to Book?</h3>
-            <a href="contact.html" class="cta-button">Contact Us</a>
+            <p>Follow these <span class="highlight-text">simple steps</span> to book your appointment:</p>
+            <ol class="booking-steps">
+                <li>Choose your <span class="highlight-gold">desired service</span> from our menu above</li>
+                <li>Visit our <a href="contact.html">contact page</a> to fill out the booking form</li>
+                <li>Wait for our <span class="highlight-text">confirmation call</span> within 24 hours</li>
+            </ol>
+            <div class="booking-actions">
+                <a href="contact.html" class="cta-button">Contact Us</a>
+                <a href="#top" class="back-to-top">↑ Back to top</a>
+            </div>
         </section>
     </main>
 
@@ -134,6 +175,7 @@
         <p>&copy; 2025 Lumière Beauty. All rights reserved.</p>
     </footer>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

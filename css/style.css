@@ -33,6 +33,19 @@ nav {
     padding: 0 2rem;
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+    border-radius: 5px;
+    object-fit: contain;
+}
+
 .logo h1 {
     font-size: 1.8rem;
     color: #8b4513;
@@ -71,6 +84,26 @@ main {
     color: #5d4e37;
     margin-bottom: 3rem;
     border-radius: 10px;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.hero-img {
+    width: 150px;
+    height: auto;
+    border-radius: 0;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+    text-align: left;
+    white-space: nowrap;
 }
 
 .hero h2, .about-hero h2, .pricing-hero h2, .gallery-hero h2, .contact-hero h2 {
@@ -515,6 +548,251 @@ main {
         width: auto;
         padding-right: 0.5rem;
     }
+}
+
+/* Expand button and hidden rows for pricing table */
+.expand-btn {
+    background-color: #cd853f;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s ease;
+    display: block;
+    margin-left: auto;
+}
+
+.expand-btn:hover {
+    background-color: #b8860b;
+}
+
+.hidden-row {
+    display: none;
+}
+
+.hidden-row.visible {
+    display: table-row;
+}
+
+/* Booking CTA section alignment */
+.booking-cta {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f6f3 0%, #fff 100%);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.booking-cta h3 {
+    margin: 0 0 2rem 0;
+    color: #c4a35a;
+    font-size: 1.8rem;
+}
+
+.booking-cta > p {
+    margin: 0 0 1.5rem 0;
+    padding: 0;
+}
+
+.booking-cta .cta-button {
+    display: inline-block;
+}
+
+.booking-steps {
+    margin: 0 auto 2rem auto;
+    padding: 0;
+    width: fit-content;
+    list-style-position: inside;
+    text-align: left;
+}
+
+.booking-steps li {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+}
+
+.booking-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.back-to-top {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: #c4a35a;
+}
+
+/* Form actions layout */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+/* Success and validation messages */
+.validation-message {
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.validation-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.validation-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* CSS Animations */
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply animations */
+.hero-content {
+    animation: slideInFromLeft 0.8s ease-out;
+}
+
+.services-preview, .testimonials {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* Figure and Figcaption for Gallery */
+figure.carousel-slide {
+    margin: 0;
+    padding: 0;
+}
+
+figcaption.slide-caption {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 1.5rem 1rem 1rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Semantic HTML Elements */
+article {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    scroll-margin-top: 100px;
+}
+
+article[id] {
+    scroll-margin-top: 80px;
+}
+
+/* Scroll margin for all anchor targets */
+[id] {
+    scroll-margin-top: 80px;
+}
+
+.booking-section {
+    scroll-margin-top: 80px;
+}
+
+/* Span styling for highlighted text */
+.highlight-text {
+    color: #8b4513;
+    font-weight: bold;
+}
+
+.highlight-gold {
+    color: #cd853f;
+    font-weight: bold;
+    background-color: #fff8dc;
+    padding: 0 4px;
+    border-radius: 3px;
+}
+
+/* Ordered list styling */
+.booking-steps {
+    text-align: left;
+    max-width: 500px;
+    margin: 1rem auto;
+    padding-left: 1.5rem;
+}
+
+.booking-steps li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* CSS Specificity Override Example */
+/* General button style */
+.cta-button {
+    background-color: #cd853f;
+    color: white;
+}
+
+/* More specific selector - overrides general button in hero sections */
+.hero .cta-button,
+.booking-cta .cta-button {
+    background-color: #8b4513;
+    font-size: 1.1rem;
+    padding: 0.9rem 2rem;
+}
+
+article h3 {
+    color: #5d4e37;
+    margin-bottom: 1rem;
+}
+
+aside.team-sidebar {
+    background-color: #f5f1eb;
+    padding: 1.5rem;
+    border-left: 4px solid #cd853f;
+    margin: 2rem 0;
+    border-radius: 5px;
+}
+
+aside h3 {
+    color: #8b4513;
 }
 
 /* Footer */

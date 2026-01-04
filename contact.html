@@ -10,6 +10,7 @@
     <header>
         <nav>
             <div class="logo">
+                <img src="6b4ad4e2-0e95-4721-ba9f-c331fa8c5dc0.jpg" alt="Lumière Beauty Logo" class="logo-img">
                 <h1>Lumière Beauty</h1>
             </div>
             <ul class="nav-links">
@@ -26,21 +27,24 @@
         <section class="contact-hero">
             <h2>Contact Us</h2>
             <p>Get in touch to book your appointment or ask questions</p>
+            <p><a href="#book-appointment">Jump to Booking</a></p>
         </section>
 
         <section class="contact-content">
-            <div class="contact-info">
+            <div class="contact-info" id="get-in-touch">
                 <h3>Get in Touch</h3>
                 <div class="contact-details">
                     <p><strong>Phone:</strong> (555) 123-4567</p>
                     <p><strong>Email:</strong> info@beautysalon.com</p>
-                    <p><strong>Address:</strong> 123 Beauty Street, City, State 12345</p>
+                    <p><strong>Address:</strong> 123 Beauty Street, Sibiu</p>
                     <p><strong>Hours:</strong> Mon-Sat 9AM-7PM, Sun 10AM-5PM</p>
+                    <p>Learn more about <em>beauty industry standards</em> at <a href="https://www.cosmetologists.org" target="_blank">National Cosmetology Association</a> or visit <a href="https://www.probeauty.org" target="_blank">Professional Beauty Association</a>.</p>
                 </div>
             </div>
 
-            <div class="contact-form">
+            <div class="contact-form" id="send-message">
                 <h3>Send us a Message</h3>
+                <div id="contact-form-message" class="validation-message" style="display: none;"></div>
                 <form id="contact-form">
                     <div class="form-group">
                         <label for="name">Name:</label>
@@ -69,10 +73,10 @@
             </div>
         </section>
 
-        <section class="booking-section">
+        <section class="booking-section" id="book-appointment">
             <div class="booking-form-container">
                 <h3>Book Your Appointment</h3>
-                <p>Fill out the form below to request your appointment. We'll contact you to confirm availability.</p>
+                <p>Fill out the form below to request your appointment. We'll contact you to confirm availability. View our <a href="pricing.html">pricing page</a> to see all services and rates.</p>
                 
                 <div id="booking-validation-message" class="validation-message" style="display: none;"></div>
                 
@@ -126,7 +130,7 @@
 
                     <div class="form-actions">
                         <button type="submit" class="cta-button">Request Appointment</button>
-                        <button type="reset" class="reset-button">Clear Form</button>
+                        <button type="reset" class="cta-button">Clear Form</button>
                     </div>
                 </form>
             </div>
