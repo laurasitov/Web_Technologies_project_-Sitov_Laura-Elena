@@ -64,98 +64,28 @@ function validateField(event) {
 // Handle login form submission with Bootstrap validation
 function handleLogin(event) {
     event.preventDefault();
-    event.stopPropagation();
     
-    const form = event.target;
     const username = document.getElementById('admin-username').value.trim();
     const password = document.getElementById('admin-password').value.trim();
     
-    // Client-side required validation
-    let isValid = true;
-    
-    // Validate username
-    const usernameField = document.getElementById('admin-username');
-    if (username === '') {
-        usernameField.classList.add('is-invalid');
-        isValid = false;
-    } else {
-        usernameField.classList.remove('is-invalid');
-        usernameField.classList.add('is-valid');
-    }
-    
-    // Validate password
-    const passwordField = document.getElementById('admin-password');
-    if (password === '') {
-        passwordField.classList.add('is-invalid');
-        isValid = false;
-    } else {
-        passwordField.classList.remove('is-invalid');
-        passwordField.classList.add('is-valid');
-    }
-    
-    // If validation fails, show Bootstrap form validation
-    if (!isValid) {
-        form.classList.add('was-validated');
-        showBootstrapAlert('Please fill in all required fields.', 'danger');
+    // Validate fields
+    if (!username || !password) {
+        showBootstrapAlert('Please enter both username and password.', 'danger');
         return;
     }
     
-    // Show loading state
-    showLoginLoading(true);
-    
-    // Simulate authentication delay
-    setTimeout(() => {
-        // Hard-coded credential check
-        if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
-            // Success: Set authentication status
-            localStorage.setItem('adminLoggedIn', 'true');
-            localStorage.setItem('adminLoginTime', Date.now().toString());
-            
-            // Show success alert
-            showBootstrapAlert('Login successful! Redirecting to dashboard...', 'success');
-            
-            // Redirect to dashboard after a short delay
-            setTimeout(() => {
-                window.location.href = 'admin-dashboard.html';
-            }, 1500);
-        } else {
-            // Failure: Show Bootstrap alert
-            showBootstrapAlert('Invalid username or password. Please try again.', 'danger');
-            
-            // Clear password field and reset validation
-            passwordField.value = '';
-            passwordField.classList.remove('is-valid', 'is-invalid');
-            form.classList.remove('was-validated');
-            
-            // Add shake animation to card
-            const loginCard = document.querySelector('.login-card');
-            if (loginCard) {
-                loginCard.style.animation = 'shake 0.5s ease-in-out';
-                setTimeout(() => {
-                    loginCard.style.animation = '';
-                }, 500);
-            }
-        }
+    // Check credentials
+    if (username === 'admin' && password === '1234') {
+        // Save login info
+        localStorage.setItem('adminLoggedIn', 'true');
+        localStorage.setItem('adminLoginTime', Date.now().toString());
         
-        // Hide loading state
-        showLoginLoading(false);
-    }, 1000);
-}
-
-// Show/hide loading state on login button
-function showLoginLoading(isLoading) {
-    const submitButton = document.querySelector('#admin-login-form button[type="submit"]');
-    const buttonText = submitButton.querySelector('.btn-text');
-    const spinner = submitButton.querySelector('.spinner-border');
-    
-    if (isLoading) {
-        submitButton.disabled = true;
-        buttonText.textContent = 'Logging in...';
-        spinner.classList.remove('d-none');
+        // Redirect to dashboard
+        console.log('Login successful');
+        location.href = 'admin-dashboard.html';
     } else {
-        submitButton.disabled = false;
-        buttonText.textContent = 'Login';
-        spinner.classList.add('d-none');
+        showBootstrapAlert('Invalid credentials. Try admin / 1234', 'danger');
+        document.getElementById('admin-password').value = '';
     }
 }
 
@@ -1716,6 +1646,9 @@ function initializeDashboard() {
     // Load and render appointment records
     renderAppointmentsTable();
     
+    // Initialize search and filter functionality
+    initializeSearchAndFilters();
+    
     console.log('Dashboard initialized successfully');
 }
 
@@ -1847,6 +1780,80 @@ function formatDate(date) {
         hour: '2-digit',
         minute: '2-digit'
     }).format(new Date(date));
+}
+
+// Initialize search and filter functionality
+function initializeSearchAndFilters() {
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const clearFiltersBtn = document.getElementById('clearFilters');
+    
+    if (searchInput) {
+        searchInput.addEventListener('keyup', filterAppointments);
+    }
+    
+    if (statusFilter) {
+        statusFilter.addEventListener('change', filterAppointments);
+    }
+    
+    if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (searchInput) searchInput.value = '';
+            if (statusFilter) statusFilter.value = '';
+            filterAppointments();
+        });
+    }
+}
+
+// Filter appointments based on search and status
+function filterAppointments() {
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const tableBody = document.getElementById('appointmentsTableBody');
+    const rows = tableBody.querySelectorAll('tbody tr');
+    
+    const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+    const selectedStatus = statusFilter ? statusFilter.value : '';
+    
+    let visibleCount = 0;
+    
+    rows.forEach(row => {
+        const clientName = row.querySelector('td:nth-child(2)') ? row.querySelector('td:nth-child(2)').textContent.toLowerCase() : '';
+        const phone = row.querySelector('td:nth-child(3)') ? row.querySelector('td:nth-child(3)').textContent.toLowerCase() : '';
+        const service = row.querySelector('td:nth-child(4)') ? row.querySelector('td:nth-child(4)').textContent.toLowerCase() : '';
+        const status = row.getAttribute('data-status') || '';
+        
+        // Check if row matches search criteria
+        const matchesSearch = searchTerm === '' || 
+                             clientName.includes(searchTerm) || 
+                             phone.includes(searchTerm) || 
+                             service.includes(searchTerm);
+        
+        // Check if row matches status filter
+        const matchesStatus = selectedStatus === '' || status === selectedStatus;
+        
+        // Show or hide row
+        if (matchesSearch && matchesStatus) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    // Show "no results" message if no appointments match
+    if (visibleCount === 0 && rows.length > 0) {
+        const noResultsRow = `
+            <tr>
+                <td colspan="7" class="text-center text-muted py-4">
+                    <i class="bi bi-search fs-2 d-block mb-2"></i>
+                    No appointments match your filters.
+                </td>
+            </tr>
+        `;
+        tableBody.innerHTML = noResultsRow;
+    }
 }
 
 // Add CSS for shake animation

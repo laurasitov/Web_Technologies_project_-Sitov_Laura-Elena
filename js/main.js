@@ -353,25 +353,91 @@ function initializeBookingForm() {
 
 // Handle booking form submission
 function handleBookingFormSubmission(event) {
-    event.preventDefault(); // Prevent default form submission
+    event.preventDefault();
     
-    const formData = new FormData(event.target);
-    const bookingData = Object.fromEntries(formData);
+    const form = event.target;
+    const clientName = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('bookingEmail').value.trim();
+    const serviceType = document.getElementById('serviceType').value;
+    const appointmentDate = document.getElementById('appointmentDate').value;
+    const notes = document.getElementById('notes').value.trim();
     
-    // Clear previous validation messages
-    clearBookingValidationMessages();
+    // Clear previous messages
+    const msgBox = document.getElementById('booking-validation-message');
+    msgBox.style.display = 'none';
     
-    // Validate all form fields
-    if (validateBookingForm(bookingData)) {
-        // Show success message using jQuery
-        showBookingSuccessMessage();
+    // Simple validation
+    if (!clientName || clientName.length < 2) {
+        showFieldError('clientName', 'Name required (2+ chars)');
+        return;
+    }
+    
+    if (!phone || phone.length < 10) {
+        showFieldError('phone', 'Valid phone required');
+        return;
+    }
+    
+    if (!email || !email.includes('@')) {
+        showFieldError('bookingEmail', 'Valid email required');
+        return;
+    }
+    
+    if (!serviceType) {
+        showFieldError('serviceType', 'Select a service');
+        return;
+    }
+    
+    if (!appointmentDate) {
+        showFieldError('appointmentDate', 'Select a date');
+        return;
+    }
+    
+    const bookingData = {
+        clientName: clientName,
+        phone: phone,
+        email: email,
+        serviceType: serviceType,
+        appointmentDate: appointmentDate,
+        notes: notes
+    };
+    
+    // Save to localStorage
+    try {
+        const existingRecords = loadBookingsFromStorage();
+        const newBooking = {
+            id: generateBookingId(),
+            clientName: bookingData.clientName,
+            phone: bookingData.phone,
+            email: bookingData.email,
+            serviceType: bookingData.serviceType,
+            appointmentDate: bookingData.appointmentDate,
+            createdAt: new Date().toISOString(),
+            status: 'pending',
+            price: getServicePrice(bookingData.serviceType) || 0.00,
+            notes: bookingData.notes
+        };
         
-        // Reset form after successful validation
+        const updatedRecords = [...existingRecords, newBooking];
+        localStorage.setItem('projectRecords', JSON.stringify(updatedRecords));
+        
+        console.log('Booking saved:', newBooking);
+        
+        // Show success
+        msgBox.innerHTML = '<div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 4px; border: 1px solid #c3e6cb;">✓ Booking submitted! We will contact you within 24 hours.</div>';
+        msgBox.style.display = 'block';
+        
+        // Reset form
+        form.reset();
+        
         setTimeout(() => {
-            event.target.reset();
-        }, 2000);
+            msgBox.style.display = 'none';
+        }, 5000);
         
-        console.log('Booking request submitted:', bookingData);
+    } catch (error) {
+        console.error('Error saving booking:', error);
+        msgBox.innerHTML = '<div style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 4px; border: 1px solid #f5c6cb;">✗ Error: Could not save booking. Please try again.</div>';
+        msgBox.style.display = 'block';
     }
 }
 
@@ -504,20 +570,7 @@ function clearBookingValidationMessages() {
 
 // Show booking success message using jQuery
 function showBookingSuccessMessage() {
-    const message = 'Thank you for your booking request! We will contact you within 24 hours to confirm your appointment.';
-    
-    const validationMessage = document.getElementById('booking-validation-message');
-    if (validationMessage) {
-        validationMessage.textContent = message;
-        validationMessage.className = 'validation-message success';
-        validationMessage.style.display = 'block';
-        validationMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-}
-            validationMessage.classList.remove('error');
-// Show booking success message using jQuery
-function showBookingSuccessMessage() {
-    const message = 'Thank you for your booking request! We will contact you within 24 hours to confirm your appointment.';
+    const message = 'Your booking has been successfully submitted! We will contact you within 24 hours to confirm your appointment.';
     
     const validationMessage = document.getElementById('booking-validation-message');
     if (validationMessage) {
@@ -709,4 +762,80 @@ function initializePricingExpand() {
             isExpanded = false;
         }
     });
+}
+
+// ===== BOOKING SAVE TO LOCALSTORAGE =====
+
+// Save booking to localStorage (same structure as admin appointments)
+function saveBookingToLocalStorage(bookingData) {
+    try {
+        // Load existing bookings from localStorage
+        const existingRecords = loadBookingsFromStorage();
+        
+        // Create appointment record with same structure as admin uses
+        const newBooking = {
+            id: generateBookingId(),
+            clientName: bookingData.clientName || '',
+            phone: bookingData.phone || '',
+            email: bookingData.email || '',
+            serviceType: bookingData.serviceType || '',
+            appointmentDate: bookingData.appointmentDate || '',
+            createdAt: new Date().toISOString(),
+            status: 'pending', // All client bookings start as pending
+            price: getServicePrice(bookingData.serviceType) || 0.00,
+            notes: bookingData.notes || ''
+        };
+        
+        // Add new booking to existing records
+        const updatedRecords = [...existingRecords, newBooking];
+        
+        // Save to localStorage
+        localStorage.setItem('projectRecords', JSON.stringify(updatedRecords));
+        
+        console.log('Booking saved to localStorage:', newBooking);
+        console.log('Total bookings:', updatedRecords.length);
+        
+        return true;
+    } catch (error) {
+        console.error('Error saving booking to localStorage:', error);
+        return false;
+    }
+}
+
+// Load existing bookings from localStorage
+function loadBookingsFromStorage() {
+    try {
+        const recordsJson = localStorage.getItem('projectRecords');
+        if (recordsJson) {
+            const records = JSON.parse(recordsJson);
+            return Array.isArray(records) ? records : [];
+        }
+        return [];
+    } catch (error) {
+        console.error('Error loading bookings from localStorage:', error);
+        return [];
+    }
+}
+
+// Generate unique booking ID
+function generateBookingId() {
+    const timestamp = Date.now().toString(36);
+    const randomPart = Math.random().toString(36).substring(2, 9);
+    return `apt_${timestamp}_${randomPart}`;
+}
+
+// Get service price based on service type
+function getServicePrice(serviceType) {
+    const servicePrices = {
+        'haircut-styling': 75.00,
+        'hair-color': 120.00,
+        'facial-treatment': 85.00,
+        'anti-aging': 110.00,
+        'bridal-makeup': 150.00,
+        'event-makeup': 80.00,
+        'eyebrow-services': 35.00,
+        'hair-treatment': 60.00,
+        'consultation': 40.00
+    };
+    return servicePrices[serviceType] || 0.00;
 }
